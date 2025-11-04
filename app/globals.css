@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 222 47% 11%;
+  --foreground: 0 0% 98%;
+  --muted: 217 25% 25%;
+  --muted-foreground: 214 32% 85%;
+  --accent: 221 39% 18%;
+  --accent-foreground: 213 95% 92%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 214 32% 95%;
+  --border: 214 32% 25%;
+  --input: 214 32% 20%;
+  --ring: 245 75% 60%;
+  --radius: 1rem;
+  --card: 222 47% 13%;
+  --card-foreground: 0 0% 98%;
+}
+
+.light {
+  --background: 210 40% 96%;
+  --foreground: 224 71% 4%;
+  --muted: 215 20% 65%;
+  --muted-foreground: 217 25% 25%;
+  --accent: 221 39% 90%;
+  --accent-foreground: 221 39% 20%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214 32% 90%;
+  --input: 214 32% 90%;
+  --ring: 245 75% 52%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 71% 4%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(
+      to top left,
+      rgba(99, 102, 241, 0.08),
+      rgba(236, 72, 153, 0.08)
+    ),
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.18), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(236, 72, 153, 0.18), transparent 55%),
+    hsl(var(--background));
+  background-attachment: fixed;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply rounded-3xl border border-white/10 bg-white/5 shadow-glow backdrop-blur-3xl;
+  }
+  .glass-panel-dark {
+    @apply rounded-3xl border border-white/10 bg-slate-900/70 shadow-glow backdrop-blur-3xl;
+  }
+  .gradient-accent {
+    background: radial-gradient(
+        circle at top left,
+        rgba(99, 102, 241, 0.45),
+        transparent 55%
+      ),
+      radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.45), transparent 55%);
+  }
+}
